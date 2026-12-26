@@ -36,3 +36,22 @@ zip_keys:
     - triplet
     - ctng_vendor
     - cross_target_platform
+
+# conda-build expands global variants before filtering unused keys. Remove
+# these overrides once the rerender service filters them before expansion:
+# https://github.com/conda-forge/conda-smithy/pull/2754
+# https://github.com/conda/conda-build/pull/6280
+blas_impl:
+  - openblas
+clhep:
+  - None
+geant4:
+  - None
+libarrow:
+  - None
+libarrow_all:
+  - None
+root_base:
+  - None
+root_cxx_standard:
+  - None
