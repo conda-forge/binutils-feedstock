@@ -22,8 +22,10 @@ cross_target_platform:
   - win-64
   - osx-64
   - osx-arm64
-cxx_compiler:       # [linux or win]
-  - gcc_bootstrap   # [linux or win]
+cxx_compiler:          # [linux or win]
+  - gcc_bootstrap      # [linux or win]
+cxx_compiler_version:  # [linux or win]
+  - '15'               # [linux or win]
 c_stdlib:           # [win]
   - m2w64-sysroot   # [win]
 bootstrap:
