@@ -2,13 +2,11 @@ triplet:
   - x86_64-conda-linux-gnu
   - powerpc64le-conda-linux-gnu
   - aarch64-conda-linux-gnu
-  - s390x-conda-linux-gnu
   - riscv64-conda-linux-gnu
   - x86_64-w64-mingw32
   - x86_64-apple-darwin13.4.0
   - arm64-apple-darwin20.0.0
 ctng_vendor:
-  - conda
   - conda
   - conda
   - conda
@@ -20,13 +18,14 @@ cross_target_platform:
   - linux-64
   - linux-ppc64le
   - linux-aarch64
-  - linux-s390x
   - linux-riscv64
   - win-64
   - osx-64
   - osx-arm64
-cxx_compiler:       # [linux or win]
-  - gcc_bootstrap   # [linux or win]
+cxx_compiler:          # [linux or win]
+  - gcc_bootstrap      # [linux or win]
+cxx_compiler_version:  # [linux or win]
+  - '15'               # [linux or win]
 c_stdlib:           # [win]
   - m2w64-sysroot   # [win]
 bootstrap:
@@ -37,5 +36,22 @@ zip_keys:
     - triplet
     - ctng_vendor
     - cross_target_platform
-cxx_compiler_version:  # [osx]
-- '17'                 # [osx]
+
+# conda-build expands global variants before filtering unused keys. Remove
+# these overrides once the rerender service filters them before expansion:
+# https://github.com/conda-forge/conda-smithy/pull/2754
+# https://github.com/conda/conda-build/pull/6280
+blas_impl:
+  - openblas
+clhep:
+  - None
+geant4:
+  - None
+libarrow:
+  - None
+libarrow_all:
+  - None
+root_base:
+  - None
+root_cxx_standard:
+  - None
